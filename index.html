@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FD Calculator</title>
+    <style>*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:white;
+    width:350px;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#333;
+}
+
+label{
+    display:block;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:20px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.result{
+    margin-top:20px;
+    text-align:center;
+}
+
+.result h3{
+    color:#008000;
+    margin:10px 0;
+}</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Fixed Deposit (FD) Calculator</h2>
+
+    <label>Deposit Amount (₹)</label>
+    <input type="number" id="principal" placeholder="Enter Amount">
+
+    <label>Annual Interest Rate (%)</label>
+    <input type="number" id="rate" placeholder="Enter Interest Rate">
+
+    <label>Time (Years)</label>
+    <input type="number" id="time" placeholder="Enter Time">
+
+    <label>Compounded</label>
+    <select id="compound">
+        <option value="1">Yearly</option>
+        <option value="2">Half-Yearly</option>
+        <option value="4">Quarterly</option>
+        <option value="12">Monthly</option>
+    </select>
+
+    <button onclick="calculateFD()">Calculate</button>
+
+    <div class="result">
+        <h3 id="maturity"></h3>
+        <h3 id="interest"></h3>
+    </div>
+</div>
+
+<script>
+    function calculateFD(){
+
+    let P = parseFloat(document.getElementById("principal").value);
+    let R = parseFloat(document.getElementById("rate").value);
+    let T = parseFloat(document.getElementById("time").value);
+    let N = parseInt(document.getElementById("compound").value);
+
+    if(isNaN(P) || isNaN(R) || isNaN(T)){
+        alert("Please enter all values.");
+        return;
+    }
+
+    let A = P * Math.pow((1 + (R / 100) / N), N * T);
+    let interest = A - P;
+
+    document.getElementById("maturity").innerHTML =
+        "Maturity Amount: ₹" + A.toFixed(2);
+
+    document.getElementById("interest").innerHTML =
+        "Interest Earned: ₹" + interest.toFixed(2);
+}
+</script>
+
+</body>
+</html>
